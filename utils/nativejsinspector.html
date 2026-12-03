@@ -665,6 +665,7 @@
             const responseBodySize = harToNumber(flat.harResponseBodySizeBytes);
             const contentType = parsedResponse.headers.find(header => header.name.toLowerCase() === 'content-type');
             const redirectLocation = parsedResponse.headers.find(header => header.name.toLowerCase() === 'location');
+            const responseBody = flat.harResponseBody || '';
 
             let total = harPickTiming(flat, ['total', 'totalTime', 'totalDownloadTimeMs', 'totaltime']);
             if (total < 0) {
@@ -698,7 +699,8 @@
                     headers: parsedResponse.headers,
                     content: {
                         size: responseBodySize >= 0 ? responseBodySize : 0,
-                        mimeType: contentType ? contentType.value.split(';')[0].trim() : ''
+                        mimeType: contentType ? contentType.value.split(';')[0].trim() : '',
+                        text: responseBody ? responseBody : ''
                     },
                     redirectURL: redirectLocation ? redirectLocation.value : '',
                     headersSize: responseHeadersSize >= 0 ? responseHeadersSize : -1,
