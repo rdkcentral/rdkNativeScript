@@ -261,7 +261,12 @@ void assertIsMainThread()
       requestStartTime.setString(std::to_string(requestStartTimeMs).c_str());
       metrics->timeMetricsData[rtString("requestStartTimeEpochMs")] = requestStartTime;
 
-	mMetricsListener->onMetricsData(metrics);
+      const char* responseBodyData = static_cast<const char*>(downloadRequest->downloadedData());
+      rtValue responseBody;
+      responseBody.setString(rtString(responseBodyData ? responseBodyData : "",downloadRequest->downloadedDataSize()));
+      metrics->timeMetricsData[rtString("harResponseBody")] = responseBody;
+
+      mMetricsListener->onMetricsData(metrics);
       }
 
       rtObjectRef protectedRef = resp;
