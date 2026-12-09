@@ -114,6 +114,7 @@ document.location = window.location;
 
 function getRandom(arr) {
     getRandomValuesCpp(arr);
+    return arr;
 }
 
 crypto = {}
